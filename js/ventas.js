@@ -1,4 +1,6 @@
 (function () {
+  var MAX_CANTIDAD_VENTA = 1000000;
+
   var ventas = [];
   var siguienteIdVenta = 1;
 
@@ -67,13 +69,14 @@
     campoPrecioUnitario.value = "Bs. " + producto.precio.toFixed(2);
 
     var cantidadTexto = campoCantidad.value.trim();
-    if (cantidadTexto === "" || !/^\d+$/.test(cantidadTexto)) {
-      campoTotal.value = "";
-      return;
-    }
-
-    var cantidad = parseInt(cantidadTexto, 10);
-    if (cantidad <= 0) {
+    var cantidad = Number(cantidadTexto);
+    if (
+      cantidadTexto === "" ||
+      !/^\d+$/.test(cantidadTexto) ||
+      !Number.isSafeInteger(cantidad) ||
+      cantidad < 1 ||
+      cantidad > MAX_CANTIDAD_VENTA
+    ) {
       campoTotal.value = "";
       return;
     }
@@ -141,15 +144,19 @@
       return "La cantidad no puede estar vacía.";
     }
 
-    if (!/^\d+$/.test(cantidadTexto) || parseInt(cantidadTexto, 10) <= 0) {
-      return "La cantidad debe ser un número entero mayor que 0.";
+    var cantidad = Number(cantidadTexto);
+    if (
+      !/^\d+$/.test(cantidadTexto) ||
+      !Number.isSafeInteger(cantidad) ||
+      cantidad < 1 ||
+      cantidad > MAX_CANTIDAD_VENTA
+    ) {
+      return "La cantidad debe ser un número entero entre 1 y " + MAX_CANTIDAD_VENTA + ".";
     }
 
     if (!fechaTexto) {
       return "Debe seleccionar una fecha válida.";
     }
-
-    var cantidad = parseInt(cantidadTexto, 10);
 
     if (idEdicion === "") {
       if (cantidad > producto.stock) {
@@ -317,7 +324,7 @@
 
     var idProducto = Number(idProductoTexto);
     var producto = window.ModuloProductos.buscarProductoPorId(idProducto);
-    var cantidad = parseInt(cantidadTexto, 10);
+    var cantidad = Number(cantidadTexto);
 
     if (idEdicion === "") {
       producto.stock -= cantidad;
@@ -441,6 +448,22 @@
     });
   }
 
+  function actualizarNombreProducto(idProducto, nuevoNombre) {
+    var id = Number(idProducto);
+    var huboCambios = false;
+
+    ventas.forEach(function (venta) {
+      if (venta.productoId === id) {
+        venta.productoNombre = nuevoNombre;
+        huboCambios = true;
+      }
+    });
+
+    if (huboCambios) {
+      renderizarListadoVentas();
+    }
+  }
+
   if (window.ModuloProductos && typeof window.ModuloProductos.suscribirCambio === "function") {
     window.ModuloProductos.suscribirCambio(function () {
       actualizarSelectorProductos();
@@ -453,6 +476,7 @@
     },
     buscarVentaPorId: buscarVentaPorId,
     tieneVentasAsociadas: tieneVentasAsociadas,
+    actualizarNombreProducto: actualizarNombreProducto,
     actualizarSelectorProductos: actualizarSelectorProductos,
     renderizarListado: renderizarListadoVentas,
     suscribirCambio: function (callback) {

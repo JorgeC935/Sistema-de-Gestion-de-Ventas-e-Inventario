@@ -1,5 +1,6 @@
 (function () {
   var STOCK_BAJO = 5;
+  var MAX_STOCK = 1000000;
 
   var productos = [];
   var siguienteId = 1;
@@ -60,12 +61,19 @@
     }
 
     var precio = Number(precioTexto);
-    if (precioTexto === "" || Number.isNaN(precio) || precio <= 0) {
-      return "El precio debe ser un número mayor que 0.";
+    if (precioTexto === "" || !Number.isFinite(precio) || precio <= 0) {
+      return "El precio debe ser un número finito mayor que 0.";
     }
 
-    if (stockTexto === "" || !/^\d+$/.test(stockTexto)) {
-      return "El stock debe ser un número entero igual o mayor que 0.";
+    var stock = Number(stockTexto);
+    if (
+      stockTexto === "" ||
+      !/^\d+$/.test(stockTexto) ||
+      !Number.isSafeInteger(stock) ||
+      stock < 0 ||
+      stock > MAX_STOCK
+    ) {
+      return "El stock debe ser un número entero entre 0 y " + MAX_STOCK + ".";
     }
 
     return "";
@@ -208,7 +216,7 @@
     }
 
     var precio = Number(precioTexto);
-    var stock = parseInt(stockTexto, 10);
+    var stock = Number(stockTexto);
     var idEdicion = campoId.value;
 
     if (idEdicion === "") {
@@ -227,10 +235,20 @@
         mostrarMensajeFormulario("No se encontró el producto a editar.", "error");
         return;
       }
+      var nombreAnterior = productoExistente.nombre;
       productoExistente.nombre = nombre;
       productoExistente.categoria = categoria;
       productoExistente.precio = precio;
       productoExistente.stock = stock;
+
+      if (
+        nombreAnterior !== nombre &&
+        window.ModuloVentas &&
+        typeof window.ModuloVentas.actualizarNombreProducto === "function"
+      ) {
+        window.ModuloVentas.actualizarNombreProducto(productoExistente.id, nombre);
+      }
+
       mostrarMensajeFormulario("Producto actualizado correctamente.", "exito");
     }
 

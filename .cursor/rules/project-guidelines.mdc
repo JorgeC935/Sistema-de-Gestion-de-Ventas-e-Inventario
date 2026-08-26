@@ -1,0 +1,89 @@
+---
+description: Reglas generales del Sistema de Gestión de Ventas e Inventario
+alwaysApply: true
+---
+
+# Sistema de Gestión de Ventas e Inventario
+
+## Tecnologías
+
+- Usar HTML5, CSS3 y JavaScript Vanilla.
+- No utilizar frameworks frontend.
+- No utilizar backend ni Node.js salvo solicitud explícita.
+- No utilizar base de datos.
+- No utilizar localStorage, sessionStorage ni IndexedDB.
+- Mantener los datos únicamente en memoria mediante JavaScript.
+
+## Alcance
+
+La aplicación tendrá cuatro secciones visuales:
+
+- Dashboard.
+- Productos.
+- Ventas.
+- Acerca de.
+
+Productos y Ventas serán las dos áreas principales de gestión con operaciones ABM.
+
+La moneda utilizada será bolivianos (Bs.).
+
+Las categorías de productos serán inicialmente:
+- Alimentos.
+- Bebidas.
+- Limpieza.
+- Tecnología.
+- Otros.
+
+Cada venta corresponderá a un producto y una cantidad.
+
+## Forma de desarrollo
+
+- Implementar únicamente lo solicitado en cada prompt.
+- No anticipar funcionalidades futuras.
+- No agregar funcionalidades que no hayan sido solicitadas.
+- No modificar módulos no relacionados salvo que sea necesario.
+- Mantener el código sencillo, legible y apropiado para un proyecto universitario.
+- Separar correctamente HTML, CSS y JavaScript.
+- Utilizar nombres descriptivos para variables y funciones.
+- Evitar complejidad y dependencias innecesarias.
+- Validar correctamente los datos introducidos por el usuario.
+- Mantener una interfaz limpia, moderna y sencilla.
+
+## Human-in-the-Loop
+
+El usuario mantiene el control y la decisión final sobre el proyecto.
+
+- No realizar cambios importantes fuera del alcance del prompt.
+- Si existe una decisión relevante no especificada, utilizar la alternativa más sencilla o informar al usuario.
+- Al finalizar una tarea, indicar brevemente qué se implementó y qué archivos se modificaron.
+- No continuar desarrollando otras funcionalidades automáticamente.
+
+## Git
+
+Git será controlado manualmente por el usuario.
+
+No ejecutar comandos Git ni GitHub salvo que el usuario lo solicite explícitamente.
+
+Esto incluye:
+
+- git init
+- checkout o switch
+- branch
+- commit
+- push
+- pull
+- merge
+- rebase
+- comandos gh
+- creación de Pull Requests
+
+## Revisión de código
+
+El proyecto será revisado mediante Qodo en GitHub.
+
+Cuando el usuario proporcione observaciones de Qodo:
+
+- Analizar la observación.
+- Corregir únicamente lo solicitado.
+- Evitar modificar funcionalidades no relacionadas.
+- Mantener el comportamiento existente siempre que sea posible.

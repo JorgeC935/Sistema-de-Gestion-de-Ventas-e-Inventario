@@ -62,8 +62,13 @@
     }
 
     var precio = Number(precioTexto);
-    if (precioTexto === "" || !Number.isFinite(precio) || precio <= 0 || precio > MAX_PRECIO) {
-      return "El precio debe ser un número finito mayor que 0.";
+    if (
+      precioTexto === "" ||
+      !Number.isFinite(precio) ||
+      precio <= 0 ||
+      precio > MAX_PRECIO
+    ) {
+      return "El precio debe estar entre 0.01 y " + MAX_PRECIO + " Bs.";
     }
 
     var stock = Number(stockTexto);

@@ -1,6 +1,7 @@
 (function () {
   var STOCK_BAJO = 5;
   var MAX_STOCK = 1000000;
+  var MAX_PRECIO = 1000000;
 
   var productos = [];
   var siguienteId = 1;
@@ -61,7 +62,7 @@
     }
 
     var precio = Number(precioTexto);
-    if (precioTexto === "" || !Number.isFinite(precio) || precio <= 0) {
+    if (precioTexto === "" || !Number.isFinite(precio) || precio <= 0 || precio > MAX_PRECIO) {
       return "El precio debe ser un número finito mayor que 0.";
     }
 

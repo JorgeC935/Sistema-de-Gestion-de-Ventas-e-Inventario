@@ -82,6 +82,9 @@
     }
 
     var total = producto.precio * cantidad;
+    if (!Number.isFinite(total)) {
+      return "El total de la venta supera el límite permitido.";
+    }
     campoTotal.value = "Bs. " + total.toFixed(2);
   }
 

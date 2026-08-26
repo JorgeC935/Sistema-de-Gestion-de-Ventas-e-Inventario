@@ -29,6 +29,10 @@
     if (nombreSeccion === "ventas" && window.ModuloVentas && typeof window.ModuloVentas.actualizarSelectorProductos === "function") {
       window.ModuloVentas.actualizarSelectorProductos();
     }
+
+    if (nombreSeccion === "dashboard" && window.ModuloDashboard && typeof window.ModuloDashboard.renderizarDashboard === "function") {
+      window.ModuloDashboard.renderizarDashboard();
+    }
   }
 
   botonesNavegacion.forEach(function (boton) {

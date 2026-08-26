@@ -209,6 +209,16 @@
     return boton;
   }
 
+  var suscriptoresVentas = [];
+
+  function notificarCambioVentas() {
+    suscriptoresVentas.forEach(function (callback) {
+      if (typeof callback === "function") {
+        callback();
+      }
+    });
+  }
+
   function renderizarListadoVentas() {
     var ventasFiltradas = obtenerVentasFiltradas();
 
@@ -218,6 +228,7 @@
       tablaVentas.hidden = true;
       mensajeVacio.hidden = false;
       mensajeVacio.textContent = "Todavía no hay ventas registradas.";
+      notificarCambioVentas();
       return;
     }
 
@@ -226,6 +237,7 @@
     if (ventasFiltradas.length === 0) {
       mensajeVacio.hidden = false;
       mensajeVacio.textContent = "No se encontraron ventas con los criterios indicados.";
+      notificarCambioVentas();
       return;
     }
 
@@ -253,6 +265,8 @@
 
       cuerpoTabla.appendChild(fila);
     });
+
+    notificarCambioVentas();
   }
 
   function cargarVentaEnFormulario(venta) {
@@ -440,7 +454,10 @@
     buscarVentaPorId: buscarVentaPorId,
     tieneVentasAsociadas: tieneVentasAsociadas,
     actualizarSelectorProductos: actualizarSelectorProductos,
-    renderizarListado: renderizarListadoVentas
+    renderizarListado: renderizarListadoVentas,
+    suscribirCambio: function (callback) {
+      suscriptoresVentas.push(callback);
+    }
   };
 
   campoFecha.value = obtenerFechaHoy();

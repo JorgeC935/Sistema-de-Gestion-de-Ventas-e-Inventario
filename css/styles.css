@@ -121,6 +121,10 @@ body {
   max-width: 720px;
 }
 
+.section-wide {
+  max-width: 1080px;
+}
+
 .section[hidden] {
   display: none;
 }
@@ -135,7 +139,141 @@ body {
 }
 
 .section-text {
-  margin: 0;
+  margin: 0 0 var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.form-producto,
+.toolbar-productos {
+  margin-bottom: var(--space-lg);
+}
+
+.form-grid,
+.toolbar-productos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #fff;
+  color: var(--color-text);
+}
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn-secundario {
+  background-color: #5c6b73;
+}
+
+.btn-peligro {
+  background-color: #c0392b;
+}
+
+.btn-pequeno {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-mensaje {
+  margin: var(--space-md) 0 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius);
+}
+
+.form-mensaje-error {
+  background-color: #fdecea;
+  color: #922b21;
+}
+
+.form-mensaje-exito {
+  background-color: #e8f6f3;
+  color: #1a6b61;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.tabla th {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.tabla .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fila-stock-bajo {
+  background-color: #fff6e8;
+}
+
+.badge-stock-bajo {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background-color: #f0c36d;
+  color: #6b4a00;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mensaje-vacio {
+  margin: var(--space-md) 0 0;
   color: var(--color-text-muted);
 }
 
@@ -161,5 +299,10 @@ body {
 
   .main {
     padding: var(--space-md);
+  }
+
+  .form-grid,
+  .toolbar-productos {
+    grid-template-columns: 1fr;
   }
 }

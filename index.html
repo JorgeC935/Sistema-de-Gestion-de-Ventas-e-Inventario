@@ -43,12 +43,89 @@
         </p>
       </section>
 
-      <section id="productos" class="section" hidden aria-labelledby="productos-title">
+      <section id="productos" class="section section-wide" hidden aria-labelledby="productos-title">
         <h2 id="productos-title" class="section-title">Productos</h2>
         <p class="section-text">
-          Sección destinada a la gestión de productos. Por ahora solo se presenta
-          este espacio introductorio, sin listados ni formularios.
+          Registre, consulte, edite y elimine productos del inventario.
+          Los datos se mantienen en memoria mientras la aplicación está abierta.
         </p>
+
+        <form id="form-producto" class="form-producto" novalidate>
+          <input type="hidden" id="producto-id" value="">
+
+          <div class="form-grid">
+            <div class="campo">
+              <label for="producto-nombre">Nombre</label>
+              <input type="text" id="producto-nombre" name="nombre" maxlength="80">
+            </div>
+
+            <div class="campo">
+              <label for="producto-categoria">Categoría</label>
+              <select id="producto-categoria" name="categoria">
+                <option value="">Seleccione una categoría</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Limpieza">Limpieza</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="producto-precio">Precio (Bs.)</label>
+              <input type="number" id="producto-precio" name="precio" min="0.01" step="0.01">
+            </div>
+
+            <div class="campo">
+              <label for="producto-stock">Stock</label>
+              <input type="number" id="producto-stock" name="stock" min="0" step="1">
+            </div>
+          </div>
+
+          <p id="producto-mensaje" class="form-mensaje" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+          <div class="form-acciones">
+            <button type="submit" id="btn-guardar-producto" class="btn">Registrar producto</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn btn-secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="toolbar-productos">
+          <div class="campo">
+            <label for="buscar-producto">Buscar por nombre</label>
+            <input type="search" id="buscar-producto" placeholder="Escriba un nombre...">
+          </div>
+          <div class="campo">
+            <label for="filtro-categoria">Filtrar por categoría</label>
+            <select id="filtro-categoria">
+              <option value="">Todos los productos</option>
+              <option value="Alimentos">Alimentos</option>
+              <option value="Bebidas">Bebidas</option>
+              <option value="Limpieza">Limpieza</option>
+              <option value="Tecnología">Tecnología</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla-productos" hidden>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio (Bs.)</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla-productos"></tbody>
+          </table>
+          <p id="mensaje-vacio-productos" class="mensaje-vacio">
+            Todavía no hay productos registrados.
+          </p>
+        </div>
       </section>
 
       <section id="ventas" class="section" hidden aria-labelledby="ventas-title">
@@ -71,5 +148,6 @@
   </div>
 
   <script src="js/app.js"></script>
+  <script src="js/productos.js"></script>
 </body>
 </html>

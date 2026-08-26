@@ -329,6 +329,7 @@
 
       if (producto.id === ventaExistente.productoId) {
         producto.stock = producto.stock + ventaExistente.cantidad - cantidad;
+        ventaExistente.productoNombre = producto.nombre;
         ventaExistente.fecha = fechaTexto;
         ventaExistente.cantidad = cantidad;
         ventaExistente.precioUnitario = producto.precio;

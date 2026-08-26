@@ -97,6 +97,16 @@
     return boton;
   }
 
+  var suscriptores = [];
+
+  function notificarCambio() {
+    suscriptores.forEach(function (callback) {
+      if (typeof callback === "function") {
+        callback();
+      }
+    });
+  }
+
   function renderizarListado() {
     var productosFiltrados = obtenerProductosFiltrados();
 
@@ -106,6 +116,7 @@
       tablaProductos.hidden = true;
       mensajeVacio.hidden = false;
       mensajeVacio.textContent = "Todavía no hay productos registrados.";
+      notificarCambio();
       return;
     }
 
@@ -114,6 +125,7 @@
     if (productosFiltrados.length === 0) {
       mensajeVacio.hidden = false;
       mensajeVacio.textContent = "No se encontraron productos con los criterios indicados.";
+      notificarCambio();
       return;
     }
 
@@ -154,6 +166,8 @@
 
       cuerpoTabla.appendChild(fila);
     });
+
+    notificarCambio();
   }
 
   function buscarProductoPorId(idProducto) {
@@ -269,6 +283,18 @@
     }
 
     if (boton.classList.contains("btn-eliminar")) {
+      if (
+        window.ModuloVentas &&
+        typeof window.ModuloVentas.tieneVentasAsociadas === "function" &&
+        window.ModuloVentas.tieneVentasAsociadas(idProducto)
+      ) {
+        mostrarMensajeFormulario(
+          "No se puede eliminar el producto porque tiene ventas registradas.",
+          "error"
+        );
+        return;
+      }
+
       confirmo = window.confirm(
         "¿Desea eliminar el producto \"" + producto.nombre + "\"?"
       );
@@ -288,6 +314,17 @@
       renderizarListado();
     }
   });
+
+  window.ModuloProductos = {
+    obtenerProductos: function () {
+      return productos;
+    },
+    buscarProductoPorId: buscarProductoPorId,
+    renderizarListado: renderizarListado,
+    suscribirCambio: function (callback) {
+      suscriptores.push(callback);
+    }
+  };
 
   renderizarListado();
 })();

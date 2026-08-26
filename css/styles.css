@@ -144,12 +144,15 @@ body {
 }
 
 .form-producto,
-.toolbar-productos {
+.form-venta,
+.toolbar-productos,
+.toolbar-ventas {
   margin-bottom: var(--space-lg);
 }
 
 .form-grid,
-.toolbar-productos {
+.toolbar-productos,
+.toolbar-ventas {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-md);
@@ -174,6 +177,11 @@ body {
   border-radius: var(--radius);
   background-color: #fff;
   color: var(--color-text);
+}
+
+.campo input[readonly] {
+  background-color: var(--color-bg);
+  cursor: default;
 }
 
 .form-acciones {
@@ -302,7 +310,8 @@ body {
   }
 
   .form-grid,
-  .toolbar-productos {
+  .toolbar-productos,
+  .toolbar-ventas {
     grid-template-columns: 1fr;
   }
 }

@@ -65,7 +65,7 @@
     if (
       precioTexto === "" ||
       !Number.isFinite(precio) ||
-      precio <= 0 ||
+      precio < 0.01 ||
       precio > MAX_PRECIO
     ) {
       return "El precio debe estar entre 0.01 y " + MAX_PRECIO + " Bs.";

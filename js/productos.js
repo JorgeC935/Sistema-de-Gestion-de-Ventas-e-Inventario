@@ -24,18 +24,23 @@
   }
 
   function mostrarMensajeFormulario(texto, tipo) {
-    mensajeFormulario.textContent = texto;
-    mensajeFormulario.hidden = false;
+    var esExito = tipo === "exito";
+
     mensajeFormulario.classList.remove("form-mensaje-error", "form-mensaje-exito");
-    mensajeFormulario.classList.add(
-      tipo === "exito" ? "form-mensaje-exito" : "form-mensaje-error"
-    );
+    mensajeFormulario.classList.add(esExito ? "form-mensaje-exito" : "form-mensaje-error");
+    mensajeFormulario.setAttribute("role", esExito ? "status" : "alert");
+    mensajeFormulario.setAttribute("aria-live", esExito ? "polite" : "assertive");
+    mensajeFormulario.setAttribute("aria-atomic", "true");
+    mensajeFormulario.hidden = false;
+    mensajeFormulario.textContent = texto;
   }
 
   function ocultarMensajeFormulario() {
     mensajeFormulario.hidden = true;
     mensajeFormulario.textContent = "";
     mensajeFormulario.classList.remove("form-mensaje-error", "form-mensaje-exito");
+    mensajeFormulario.setAttribute("role", "status");
+    mensajeFormulario.setAttribute("aria-live", "polite");
   }
 
   function limpiarFormulario() {

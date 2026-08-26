@@ -91,7 +91,16 @@
       return;
     }
 
-    var ventasRecientes = ventas.slice(-LIMITE_VENTAS_RECIENTES).reverse();
+    var ventasRecientes = ventas
+    .slice()
+    .sort(function (a, b) {
+      if (a.fecha === b.fecha) {
+        return Number(b.id) - Number(a.id);
+      }
+
+      return b.fecha.localeCompare(a.fecha);
+    })
+    .slice(0, LIMITE_VENTAS_RECIENTES);
 
     cuerpoTablaVentasRecientes.textContent = "";
 

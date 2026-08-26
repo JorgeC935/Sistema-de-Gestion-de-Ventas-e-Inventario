@@ -128,12 +128,79 @@
         </div>
       </section>
 
-      <section id="ventas" class="section" hidden aria-labelledby="ventas-title">
+      <section id="ventas" class="section section-wide" hidden aria-labelledby="ventas-title">
         <h2 id="ventas-title" class="section-title">Ventas</h2>
         <p class="section-text">
-          Sección destinada a la gestión de ventas. Por ahora solo se presenta
-          este espacio introductorio, sin registros ni operaciones.
+          Registre, consulte, edite y elimine ventas del sistema.
+          Los datos se mantienen en memoria mientras la aplicación está abierta.
         </p>
+
+        <form id="form-venta" class="form-venta" novalidate>
+          <input type="hidden" id="venta-id" value="">
+
+          <div class="form-grid">
+            <div class="campo">
+              <label for="venta-producto">Producto</label>
+              <select id="venta-producto" name="producto">
+                <option value="">Seleccione un producto</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="venta-cantidad">Cantidad</label>
+              <input type="number" id="venta-cantidad" name="cantidad" min="1" step="1">
+            </div>
+
+            <div class="campo">
+              <label for="venta-fecha">Fecha</label>
+              <input type="date" id="venta-fecha" name="fecha">
+            </div>
+
+            <div class="campo">
+              <label for="venta-precio-unitario">Precio unitario (Bs.)</label>
+              <input type="text" id="venta-precio-unitario" readonly placeholder="0.00" aria-readonly="true">
+            </div>
+
+            <div class="campo">
+              <label for="venta-total">Total (Bs.)</label>
+              <input type="text" id="venta-total" readonly placeholder="0.00" aria-readonly="true">
+            </div>
+          </div>
+
+          <p id="venta-mensaje" class="form-mensaje" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+          <div class="form-acciones">
+            <button type="submit" id="btn-guardar-venta" class="btn">Registrar venta</button>
+            <button type="button" id="btn-cancelar-venta" class="btn btn-secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="toolbar-ventas">
+          <div class="campo">
+            <label for="buscar-venta">Buscar por producto</label>
+            <input type="search" id="buscar-venta" placeholder="Escriba el nombre del producto...">
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla-ventas" hidden>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio unitario (Bs.)</th>
+                <th>Total (Bs.)</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla-ventas"></tbody>
+          </table>
+          <p id="mensaje-vacio-ventas" class="mensaje-vacio">
+            Todavía no hay ventas registradas.
+          </p>
+        </div>
       </section>
 
       <section id="acerca" class="section" hidden aria-labelledby="acerca-title">
@@ -149,5 +216,6 @@
 
   <script src="js/app.js"></script>
   <script src="js/productos.js"></script>
+  <script src="js/ventas.js"></script>
 </body>
 </html>

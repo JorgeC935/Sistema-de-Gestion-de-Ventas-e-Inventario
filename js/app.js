@@ -25,6 +25,10 @@
     if (tituloPagina && titulosSeccion[nombreSeccion]) {
       tituloPagina.textContent = titulosSeccion[nombreSeccion];
     }
+
+    if (nombreSeccion === "ventas" && window.ModuloVentas && typeof window.ModuloVentas.actualizarSelectorProductos === "function") {
+      window.ModuloVentas.actualizarSelectorProductos();
+    }
   }
 
   botonesNavegacion.forEach(function (boton) {

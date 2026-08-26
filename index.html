@@ -35,41 +35,281 @@
         <h1 id="page-title">Dashboard</h1>
       </header>
 
-      <section id="dashboard" class="section is-visible" aria-labelledby="dashboard-title">
+      <section id="dashboard" class="section section-wide is-visible" aria-labelledby="dashboard-title">
         <h2 id="dashboard-title" class="section-title">Dashboard</h2>
         <p class="section-text">
-          Vista general de la aplicación. En esta etapa se muestra únicamente
-          la estructura inicial; el contenido operativo se incorporará más adelante.
+          Resumen general y métricas clave del inventario y las ventas registradas.
         </p>
+
+        <div class="dashboard-grid">
+          <div class="tarjeta-kpi">
+            <p class="tarjeta-kpi-titulo">Total de productos</p>
+            <p id="kpi-total-productos" class="tarjeta-kpi-valor">0</p>
+          </div>
+          <div class="tarjeta-kpi">
+            <p class="tarjeta-kpi-titulo">Stock total</p>
+            <p id="kpi-stock-total" class="tarjeta-kpi-valor">0</p>
+          </div>
+          <div class="tarjeta-kpi">
+            <p class="tarjeta-kpi-titulo">Ventas registradas</p>
+            <p id="kpi-ventas-registradas" class="tarjeta-kpi-valor">0</p>
+          </div>
+          <div class="tarjeta-kpi">
+            <p class="tarjeta-kpi-titulo">Ingresos totales</p>
+            <p id="kpi-ingresos-totales" class="tarjeta-kpi-valor kpi-ingresos">Bs. 0.00</p>
+          </div>
+        </div>
+
+        <div class="dashboard-secciones">
+          <div class="dashboard-bloque">
+            <h3 class="dashboard-bloque-titulo">Productos con stock bajo (≤ 5)</h3>
+            <div class="tabla-contenedor">
+              <table class="tabla" id="tabla-stock-bajo" hidden>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Stock</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-stock-bajo"></tbody>
+              </table>
+              <p id="mensaje-vacio-stock-bajo" class="mensaje-vacio">
+                No hay productos con stock bajo.
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-bloque">
+            <h3 class="dashboard-bloque-titulo">Ventas recientes</h3>
+            <div class="tabla-contenedor">
+              <table class="tabla" id="tabla-ventas-recientes" hidden>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cant.</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-ventas-recientes"></tbody>
+              </table>
+              <p id="mensaje-vacio-ventas-recientes" class="mensaje-vacio">
+                Todavía no hay ventas registradas.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="productos" class="section" hidden aria-labelledby="productos-title">
+      <section id="productos" class="section section-wide" hidden aria-labelledby="productos-title">
         <h2 id="productos-title" class="section-title">Productos</h2>
         <p class="section-text">
-          Sección destinada a la gestión de productos. Por ahora solo se presenta
-          este espacio introductorio, sin listados ni formularios.
+          Registre, consulte, edite y elimine productos del inventario.
+          Los datos se mantienen en memoria mientras la aplicación está abierta.
         </p>
+
+        <form id="form-producto" class="form-producto" novalidate>
+          <input type="hidden" id="producto-id" value="">
+
+          <div class="form-grid">
+            <div class="campo">
+              <label for="producto-nombre">Nombre</label>
+              <input type="text" id="producto-nombre" name="nombre" maxlength="80">
+            </div>
+
+            <div class="campo">
+              <label for="producto-categoria">Categoría</label>
+              <select id="producto-categoria" name="categoria">
+                <option value="">Seleccione una categoría</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Limpieza">Limpieza</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="producto-precio">Precio (Bs.)</label>
+              <input type="number" id="producto-precio" name="precio" min="0.01" step="0.01">
+            </div>
+
+            <div class="campo">
+              <label for="producto-stock">Stock</label>
+              <input type="number" id="producto-stock" name="stock" min="0" step="1">
+            </div>
+          </div>
+
+          <p id="producto-mensaje" class="form-mensaje" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+          <div class="form-acciones">
+            <button type="submit" id="btn-guardar-producto" class="btn">Registrar producto</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn btn-secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="toolbar-productos">
+          <div class="campo">
+            <label for="buscar-producto">Buscar por nombre</label>
+            <input type="search" id="buscar-producto" placeholder="Escriba un nombre...">
+          </div>
+          <div class="campo">
+            <label for="filtro-categoria">Filtrar por categoría</label>
+            <select id="filtro-categoria">
+              <option value="">Todos los productos</option>
+              <option value="Alimentos">Alimentos</option>
+              <option value="Bebidas">Bebidas</option>
+              <option value="Limpieza">Limpieza</option>
+              <option value="Tecnología">Tecnología</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla-productos" hidden>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio (Bs.)</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla-productos"></tbody>
+          </table>
+          <p id="mensaje-vacio-productos" class="mensaje-vacio">
+            Todavía no hay productos registrados.
+          </p>
+        </div>
       </section>
 
-      <section id="ventas" class="section" hidden aria-labelledby="ventas-title">
+      <section id="ventas" class="section section-wide" hidden aria-labelledby="ventas-title">
         <h2 id="ventas-title" class="section-title">Ventas</h2>
         <p class="section-text">
-          Sección destinada a la gestión de ventas. Por ahora solo se presenta
-          este espacio introductorio, sin registros ni operaciones.
+          Registre, consulte, edite y elimine ventas del sistema.
+          Los datos se mantienen en memoria mientras la aplicación está abierta.
         </p>
+
+        <form id="form-venta" class="form-venta" novalidate>
+          <input type="hidden" id="venta-id" value="">
+
+          <div class="form-grid">
+            <div class="campo">
+              <label for="venta-producto">Producto</label>
+              <select id="venta-producto" name="producto">
+                <option value="">Seleccione un producto</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="venta-cantidad">Cantidad</label>
+              <input type="number" id="venta-cantidad" name="cantidad" min="1" step="1">
+            </div>
+
+            <div class="campo">
+              <label for="venta-fecha">Fecha</label>
+              <input type="date" id="venta-fecha" name="fecha">
+            </div>
+
+            <div class="campo">
+              <label for="venta-precio-unitario">Precio unitario (Bs.)</label>
+              <input type="text" id="venta-precio-unitario" readonly placeholder="0.00" aria-readonly="true">
+            </div>
+
+            <div class="campo">
+              <label for="venta-total">Total (Bs.)</label>
+              <input type="text" id="venta-total" readonly placeholder="0.00" aria-readonly="true">
+            </div>
+          </div>
+
+          <p id="venta-mensaje" class="form-mensaje" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+          <div class="form-acciones">
+            <button type="submit" id="btn-guardar-venta" class="btn">Registrar venta</button>
+            <button type="button" id="btn-cancelar-venta" class="btn btn-secundario" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="toolbar-ventas">
+          <div class="campo">
+            <label for="buscar-venta">Buscar por producto</label>
+            <input type="search" id="buscar-venta" placeholder="Escriba el nombre del producto...">
+          </div>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla" id="tabla-ventas" hidden>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio unitario (Bs.)</th>
+                <th>Total (Bs.)</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla-ventas"></tbody>
+          </table>
+          <p id="mensaje-vacio-ventas" class="mensaje-vacio">
+            Todavía no hay ventas registradas.
+          </p>
+        </div>
       </section>
 
-      <section id="acerca" class="section" hidden aria-labelledby="acerca-title">
+      <section id="acerca" class="section section-wide" hidden aria-labelledby="acerca-title">
         <h2 id="acerca-title" class="section-title">Acerca de</h2>
         <p class="section-text">
-          Sistema de Gestión de Ventas e Inventario. Proyecto universitario
-          desarrollado con HTML5, CSS3 y JavaScript. La moneda utilizada será
-          bolivianos (Bs.).
+          Información general sobre el desarrollo, alcance y características del sistema.
         </p>
+
+        <div class="acerca-contenedor">
+          <div class="acerca-card">
+            <h3>Sistema de Gestión de Ventas e Inventario</h3>
+            <p>
+              Aplicación web orientada a la administración ágil de productos, control de existencias en inventario y registro de operaciones de venta en memoria.
+            </p>
+          </div>
+
+          <div class="acerca-grid">
+            <div class="acerca-card">
+              <h4>Funcionalidades principales</h4>
+              <ul class="acerca-lista">
+                <li><strong>Gestión de Productos:</strong> Registro, edición, eliminación con validaciones y alertas de stock bajo.</li>
+                <li><strong>Gestión de Ventas:</strong> Registro de ventas, cálculo automático de importes y actualización consistente del stock.</li>
+                <li><strong>Dashboard:</strong> Visualización consolidada de métricas globales, alertas de inventario y actividad reciente.</li>
+              </ul>
+            </div>
+
+            <div class="acerca-card">
+              <h4>Tecnologías utilizadas</h4>
+              <ul class="acerca-lista">
+                <li><strong>HTML5:</strong> Estructura semántica y accesible.</li>
+                <li><strong>CSS3:</strong> Diseño adaptable (responsive) y limpio.</li>
+                <li><strong>JavaScript Vanilla:</strong> Lógica de negocio y manipulación del DOM en memoria sin dependencias.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="acerca-card acerca-nota">
+            <p>
+              <strong>Nota académica:</strong> Proyecto académico desarrollado para la materia <em>Taller de Sistemas Inteligentes</em>. Todos los datos se gestionan exclusivamente en memoria durante la sesión del navegador.
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
   <script src="js/app.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/ventas.js"></script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>
